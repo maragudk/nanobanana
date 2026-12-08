@@ -162,9 +162,11 @@ func TestParseGenerateArgs(t *testing.T) {
 		{"1k", "1K", false},
 		{"2k", "2K", false},
 		{"4k", "4K", false},
+		{"8K", "8K", false},
+		{"8k", "8K", false},
 		{"512", "", true},
-		{"8K", "", true},
 		{"1024", "", true},
+		{"16K", "", true},
 		{"big", "", true},
 	}
 	for _, tt := range sizeTests {
@@ -174,7 +176,7 @@ func TestParseGenerateArgs(t *testing.T) {
 				if err == nil {
 					t.Fatalf("expected an error for image size %q", tt.value)
 				}
-				if !strings.Contains(err.Error(), "1K, 2K, 4K") {
+				if !strings.Contains(err.Error(), "1K, 2K, 4K, 8K") {
 					t.Errorf("err = %v, expected it to list the allowed sizes", err)
 				}
 				return

@@ -10,8 +10,8 @@ import (
 	google "maragu.dev/gai-google"
 )
 
-// model is the Nano Banana 2.1 model ID, used for all image generation.
-const model = "gemini-nano-banana-2.1"
+// model is the Nano Banana 3 model ID, used for all image generation.
+const model = "gemini-nano-banana-3"
 
 // Client is a Nano Banana API client.
 type Client struct {
@@ -41,7 +41,7 @@ type Image struct {
 }
 
 // GenerateRequest to generate an image.
-// AspectRatio (such as "16:9") and ImageSize ("1K", "2K", or "4K", uppercase only) are optional.
+// AspectRatio (such as "16:9") and ImageSize ("1K", "2K", "4K", or "8K", uppercase only) are optional.
 // When they are empty, the model decides. Up to 14 input images are supported.
 type GenerateRequest struct {
 	Prompt      string

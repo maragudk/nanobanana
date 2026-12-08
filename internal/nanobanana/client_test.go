@@ -79,8 +79,8 @@ func TestClient_Generate(t *testing.T) {
 		if string(res.Image) != "final" {
 			t.Errorf("image = %q, expected %q", res.Image, "final")
 		}
-		if !strings.HasSuffix(path, "/models/gemini-nano-banana-2.1:generateContent") {
-			t.Errorf("path = %v, expected the Nano Banana 2.1 generateContent endpoint", path)
+		if !strings.HasSuffix(path, "/models/gemini-nano-banana-3:generateContent") {
+			t.Errorf("path = %v, expected the Nano Banana 3 generateContent endpoint", path)
 		}
 		if len(body.Contents) != 1 || len(body.Contents[0].Parts) != 3 {
 			t.Fatalf("contents = %+v, expected one content with three parts", body.Contents)

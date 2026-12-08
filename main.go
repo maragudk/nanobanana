@@ -152,7 +152,7 @@ func generateHandler(client *nanobanana.Client) clir.RunnerFunc {
 var aspectRatios = []string{"1:1", "1:4", "1:8", "2:3", "3:2", "3:4", "4:1", "4:3", "4:5", "5:4", "8:1", "9:16", "16:9", "21:9"}
 
 // imageSizes supported by the model.
-var imageSizes = []string{"1K", "2K", "4K"}
+var imageSizes = []string{"1K", "2K", "4K", "8K"}
 
 // maxInputImages the model accepts in one request.
 const maxInputImages = 14

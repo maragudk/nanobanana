@@ -4,7 +4,7 @@
 
 [![Docs](https://pkg.go.dev/badge/maragu.dev/nanobanana)](https://pkg.go.dev/maragu.dev/nanobanana)
 
-A Go CLI tool for generating and editing images using Nano Banana 2.1, Google's Gemini image generation model.
+A Go CLI tool for generating and editing images using Nano Banana 3, Google's Gemini image generation model.
 
 ⚠️ THIS APP IS VIBE-CODED BY AN AI, USE AT YOUR OWN RISK! ⚠️
 
@@ -26,7 +26,7 @@ go build
 
 ## Configuration
 
-This tool uses Google's Gemini API with Nano Banana 2.1 (`gemini-nano-banana-2.1`), the newest Nano Banana model, with Flash-level speed and cost.
+This tool uses Google's Gemini API with Nano Banana 3 (`gemini-nano-banana-3`), the newest Nano Banana model. Nano Banana 3 has no free tier, so the API key must belong to a paid Gemini API project.
 
 Set your Google API key as an environment variable:
 
@@ -93,11 +93,11 @@ nanobanana generate -aspect 1:1 -size 4K logo.png "a minimalist logo of a banana
 
 `-aspect` accepts `1:1`, `1:4`, `1:8`, `2:3`, `3:2`, `3:4`, `4:1`, `4:3`, `4:5`, `5:4`, `8:1`, `9:16`, `16:9`, and `21:9`. If you leave it out, the model decides the aspect ratio.
 
-`-size` accepts `1K`, `2K`, and `4K`, in upper or lower case. If you leave it out, the model decides the size, which is currently `1K`.
+`-size` accepts `1K`, `2K`, `4K`, and `8K`, in upper or lower case. If you leave it out, the model decides the size, which is currently `1K`.
 
 Any other value for either flag makes the CLI exit with an error that lists the allowed values, before it calls the API.
 
-For example, `-aspect 1:1 -size 2K` gave a 2048x2048 image, `-aspect 9:16` gave 768x1376, and no flags gave 1376x768.
+For example, `-aspect 1:1 -size 2K` gave a 2048x2048 image, `-aspect 9:16` gave 756x1344, and no flags gave 1152x864. `-aspect 1:1 -size 8K` gave an 8192x8192 image in about 30 seconds. Saved as PNG, that image was 72 MB.
 
 ### Combine several images
 
@@ -115,11 +115,11 @@ The model accepts up to 14 reference images in one request: up to 10 objects and
 
 Prompt: "a banana wearing a tiny top hat, photorealistic"
 
-![Nano Banana 2.1 example](examples/nano-banana-2.1.jpg)
+![A photo of a banana wearing a tiny top hat](examples/nano-banana-3.jpg)
 
 ### Aspect ratio
 
-A portrait image, 768x1376 pixels:
+A portrait image, 756x1344 pixels:
 
 ```bash
 nanobanana generate -aspect 9:16 banana-surfing.jpg "a banana surfing a towering wave at sunset, photorealistic"
@@ -132,12 +132,12 @@ nanobanana generate -aspect 9:16 banana-surfing.jpg "a banana surfing a towering
 The wizard hat from the logo, on the banana from the first example. Both input images are in this repository:
 
 ```bash
-nanobanana generate -i logo.jpg -i examples/nano-banana-2.1.jpg wizard-hat.jpg "put the wizard hat from the first image on the banana in the second"
+nanobanana generate -i logo.jpg -i examples/nano-banana-3.jpg wizard-hat.jpg "put the wizard hat from the first image on the banana in the second"
 ```
 
-| First input: `logo.jpg` | Second input: `examples/nano-banana-2.1.jpg` |
+| First input: `logo.jpg` | Second input: `examples/nano-banana-3.jpg` |
 | --- | --- |
-| <img src="logo.jpg" alt="The logo: a cartoon banana in a wizard hat" width="200"> | <img src="examples/nano-banana-2.1.jpg" alt="A photo of a banana wearing a tiny top hat" width="358"> |
+| <img src="logo.jpg" alt="The logo: a cartoon banana in a wizard hat, waving a wand in front of a terminal window" width="200"> | <img src="examples/nano-banana-3.jpg" alt="A photo of a banana wearing a tiny top hat" width="267"> |
 
 Result:
 
